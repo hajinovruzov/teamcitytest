@@ -1,0 +1,17 @@
+# Файл: .gitlab-ci.yml
+# Минимальный пример рабочего pipeline
+
+# Этапы пайплайна
+stages:
+  - test
+
+# Задача для теста
+test_job:
+  stage: test
+  image: alpine:latest  # Используем лёгкий контейнер Alpine Linux
+  script:
+    - echo "$hostname"
+    - echo "Current date and time:"
+    - date
+    - echo "Listing current directory contents:"
+    - cat /etc/hostname
